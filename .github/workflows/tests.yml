@@ -1,0 +1,17 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.11" }
+      - run: pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.46.3 datasets==3.1.0 'huggingface_hub<0.27' faiss-cpu rank_bm25 regex numpy==1.26.4 pyarrow==18.1.0 tqdm pytest
+      - run: pytest -q tests
