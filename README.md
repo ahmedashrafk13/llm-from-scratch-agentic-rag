@@ -1,5 +1,7 @@
 # LLM From Scratch + Post-Training + Agentic RAG
 
+[![CI](https://github.com/ahmedashrafk13/llm-from-scratch-agentic-rag/actions/workflows/tests.yml/badge.svg)](https://github.com/ahmedashrafk13/llm-from-scratch-agentic-rag/actions/workflows/tests.yml)
+
 A decoder-only language model implemented, pre-trained, aligned and served from scratch, then used inside a retrieval-augmented agent. A QLoRA fine-tune of Qwen2.5-1.5B on the same data is included for comparison.
 
 Trained weights: [ahmedashrafk12/llm-scratch-37m](https://huggingface.co/ahmedashrafk12/llm-scratch-37m) (`base/`, `sft/`, `dpo/`, `qlora/` adapter). Every number below was measured on a Colab T4 and is reproduced in [results/TABLES.md](results/TABLES.md).
